@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ShipTrack</title>
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--primary:#4f46e5;--ok:#059669;--warn:#d97706;--danger:#e11d48;--soft:#f1f5f9}
+    [data-theme="dark"]{--bg:#020617;--card:#0f172a;--text:#f1f5f9;--muted:#94a3b8;--border:#1e293b;--soft:#1e293b}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:13px/1.45 Inter,system-ui,-apple-system,sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+    .login{min-height:100vh;display:grid;place-items:center;padding:16px}.login-card{width:min(360px,100%);background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 12px 40px #0f172a18}
+    .brand{text-align:center;margin-bottom:18px}.brand strong{display:block;font-size:14px}.brand b{display:block;color:var(--primary);font-size:22px;margin-top:3px}
+    .field{display:flex;flex-direction:column;gap:5px;margin:9px 0}.field label{font-size:11px;font-weight:700;color:var(--muted)}
+    input,select,textarea{width:100%;border:1px solid var(--border);background:var(--soft);color:var(--text);border-radius:9px;padding:9px 10px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--primary);background:var(--card)}
+    .btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:9px;padding:7px 10px;font-weight:700}.btn-primary{background:var(--primary);border-color:var(--primary);color:white}.btn-danger{color:var(--danger);background:#fff1f2}
+    [data-theme="dark"] .btn-danger{background:#4c0519;border-color:#881337}.btn-full{width:100%;padding:10px}.error{color:var(--danger);background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:7px;margin:8px 0}
+    header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--border);padding:10px 14px}.container{width:min(1280px,100%);margin:auto}.top,.tabs,.actions,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.top{margin-bottom:8px}.actions{flex-wrap:wrap}.tabs{justify-content:flex-start;background:var(--soft);border-radius:10px;padding:3px}.tab{border:0;background:none;color:var(--muted);padding:6px 12px;border-radius:8px;font-weight:800}.tab.active{background:var(--card);color:var(--primary)}
+    main{padding:14px}.view{display:flex;flex-direction:column;gap:12px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px}.kpi-label{color:var(--muted);font-size:11px;font-weight:700}.kpi-value{font-size:24px;font-weight:900}
+    .filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:8px}.table-wrap{overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:14px}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}th{background:var(--soft);color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--border);white-space:nowrap}td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}tr:last-child td{border-bottom:0}
+    .badge{display:inline-flex;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid transparent}.green{background:#ecfdf5;color:#047857;border-color:#a7f3d0}.amber{background:#fffbeb;color:#b45309;border-color:#fde68a}.red{background:#fff1f2;color:#be123c;border-color:#fecdd3}.blue{background:#eef2ff;color:#4338ca;border-color:#c7d2fe}.orange{background:#fff7ed;color:#c2410c;border-color:#fed7aa}.cyan{background:#ecfeff;color:#0e7490;border-color:#a5f3fc}
+    .modal{position:fixed;inset:0;z-index:30;background:#020617a8;padding:12px;display:grid;place-items:center}.box{width:min(760px,100%);max-height:92vh;background:var(--card);border:1px solid var(--border);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}.small{width:min(420px,100%)}.head,.foot{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-weight:800}.foot{border:0;border-top:1px solid var(--border);justify-content:flex-end}.body{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px}.grid2,.grid3{display:grid;gap:9px}.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}
+    .subcard{border:1px solid var(--border);border-radius:10px;padding:9px}.section{border-top:1px solid var(--border);padding-top:10px}.size-row{display:flex;flex-wrap:wrap;gap:5px}.pill{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:7px;padding:3px 7px}.pill.on{background:var(--primary);color:white;border-color:var(--primary)}
+    .photos{display:flex;flex-wrap:wrap;gap:8px}.thumb{width:54px;height:54px;object-fit:cover;border:1px solid var(--border);border-radius:8px}.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .toast{position:fixed;right:16px;bottom:16px;background:#0f172a;color:white;padding:9px 14px;border-radius:9px;font-weight:700;z-index:50}footer{text-align:center;padding:12px;color:var(--muted);border-top:1px solid var(--border)}
+    @media(max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start}.actions{justify-content:flex-start}.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+    @media print{header,.filters,footer,.no-print{display:none!important}body{background:white;color:black}.table-wrap{overflow:visible;border:0}}
+  </style>
+</head>
+<body>
+  <div id="login" class="login">
+    <div class="login-card">
+      <div class="brand"><strong>GLOBE SAFETY MFG CO. LTD</strong><b>ShipTrack</b></div>
+      <div id="loginError" class="error hidden"></div>
+      <form id="loginForm">
+        <div class="field"><label>Username</label><input id="username" autocomplete="username" required></div>
+        <div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn-primary btn-full">Login</button>
+      </form>
+      <div style="text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--border);margin-top:12px;padding-top:9px">Default login: <b>admin / gs1234</b></div>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="no-print">
+      <div class="container">
+        <div class="top">
+          <div><strong>GLOBE SAFETY MFG CO. LTD</strong><div style="color:var(--primary);font-size:17px;font-weight:900">ShipTrack</div></div>
+          <div class="actions">
+            <button id="themeBtn" class="btn">Theme</button>
+            <button id="accessBtn" class="btn">Access</button>
+            <button id="logoutBtn" class="btn btn-danger">Logout</button>
+          </div>
+        </div>
+        <div class="top">
+          <div class="tabs"><button class="tab active" data-tab="ship">Shipments</button><button class="tab" data-tab="daily">Daily Input</button></div>
+          <div id="shipActions" class="actions">
+            <input id="importFile" type="file" accept="application/json" class="hidden">
+            <button id="importBtn" class="btn">Restore</button><button id="backupBtn" class="btn">Backup</button>
+            <button id="csvBtn" class="btn">CSV</button><button id="printBtn" class="btn">PDF</button>
+            <button id="addShipBtn" class="btn btn-primary">+ Add Shipment</button>
+          </div>
+          <div id="dailyActions" class="actions hidden"><button id="addDailyBtn" class="btn btn-primary">+ Add Daily Input</button></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="shipView" class="view">
+        <div class="kpis">
+          <div class="card"><div class="kpi-label">Shipped</div><div id="kShipped" class="kpi-value" style="color:var(--ok)">0</div></div>
+          <div class="card"><div class="kpi-label">Total Shipments</div><div id="kTotal" class="kpi-value">0</div></div>
+          <div class="card"><div class="kpi-label">Total Styles</div><div id="kStyles" class="kpi-value" style="color:var(--primary)">0</div></div>
+          <div class="card"><div class="kpi-label">Pending Inspection</div><div id="kPending" class="kpi-value" style="color:var(--warn)">0</div></div>
+        </div>
+        <div class="card filters no-print">
+          <input id="shipSearch" placeholder="Search shipment, buyer, PO, style or size">
+          <select id="yearFilter"><option value="">All Years</option></select>
+          <select id="buyerFilter"><option value="">All Buyers</option></select>
+          <select id="statusFilter"><option value="">All Status</option><option>Pending</option><option>Inspected</option><option>Shipped</option><option>On Hold</option></select>
+          <select id="inspectionFilter"><option value="">All Inspection</option><option>Pending</option><option>Pass</option><option>Fail</option></select>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Shipment No</th><th>Buyer & PO</th><th>Styles & Sizes</th><th>Insp. Date</th><th>Status</th><th>Inspection</th><th>Photos</th><th>Transfer Notice</th><th class="no-print">Actions</th></tr></thead><tbody id="shipBody"></tbody></table></div>
+      </section>
+      <section id="dailyView" class="view hidden">
+        <div class="card no-print"><div class="row"><div class="actions"><input id="dailyDate" type="date" style="width:auto"><button id="todayBtn" class="btn">Today</button><button id="allDatesBtn" class="btn">All Dates</button></div><input id="dailySearch" placeholder="Search line, style, buyer or notes" style="max-width:280px"></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Line / Section</th><th>Style / Buyer</th><th>Qty / Notes</th><th>Photos</th><th class="no-print">Actions</th></tr></thead><tbody id="dailyBody"></tbody></table></div>
+      </section>
+    </main>
+    <footer class="no-print">Developed by <b>Akhter Hossain Mazumder</b></footer>
+  </div>
+
+  <div id="shipModal" class="modal hidden">
+    <div class="box">
+      <div class="head"><span id="shipModalTitle">Add Shipment</span><button class="btn" data-close="shipModal">Close</button></div>
+      <div class="body">
+        <input id="shipId" type="hidden">
+        <div class="grid3">
+          <div class="field"><label>Shipment No *</label><input id="shipNo" placeholder="GS-02329"></div>
+          <div class="field"><label>Buyer *</label><input id="buyer" list="buyerList" placeholder="Buyer name"><datalist id="buyerList"></datalist></div>
+          <div class="field"><label>PO Number *</label><input id="po" placeholder="PO-88412"></div>
+          <div class="field"><label>Inspection Date *</label><input id="inspectionDate" type="date"></div>
+          <div class="field"><label>Status</label><select id="shipStatus"><option>Pending</option><option>Inspected</option><option>Shipped</option><option>On Hold</option></select></div>
+          <div class="field"><label>Inspection Result</label><select id="inspectionResult"><option>Pending</option><option>Pass</option><option>Fail</option></select></div>
+        </div>
+        <div class="section"><div class="row"><b>Styles & Sizes</b><button id="addStyleBtn" class="btn">+ Add Style</button></div><div id="stylesBox" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div></div>
+        <div class="section"><div class="row"><b>Transfer Notice</b><button id="addTransferBtn" class="btn">+ Add Transfer</button></div><div id="transfersBox" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div></div>
+        <div class="section"><div class="row"><b>Photos</b><label class="btn btn-primary">Upload<input id="shipPhotos" type="file" accept="image/*" multiple class="hidden"></label></div><div id="shipPhotoPreview" class="photos"></div></div>
+      </div>
+      <div class="foot"><button class="btn" data-close="shipModal">Cancel</button><button id="saveShipBtn" class="btn btn-primary">Save</button></div>
+    </div>
+  </div>
+
+  <div id="dailyModal" class="modal hidden">
+    <div class="box small">
+      <div class="head"><span id="dailyModalTitle">Add Daily Input</span><button class="btn" data-close="dailyModal">Close</button></div>
+      <div class="body">
+        <input id="dailyId" type="hidden"><div class="grid2"><div class="field"><label>Date *</label><input id="dailyEntryDate" type="date"></div><div class="field"><label>Line / Section</label><input id="dailyLine" placeholder="Line-1 / Packing"></div></div>
+        <div class="field"><label>Style / Buyer</label><input id="dailyStyle" placeholder="Style or Buyer name"></div>
+        <div class="field"><label>Qty / Notes</label><textarea id="dailyNotes" rows="3"></textarea></div>
+        <div><div class="row"><b>Photos</b><label class="btn btn-primary">Upload<input id="dailyPhotos" type="file" accept="image/*" multiple class="hidden"></label></div><div id="dailyPhotoPreview" class="photos"></div></div>
+      </div>
+      <div class="foot"><button class="btn" data-close="dailyModal">Cancel</button><button id="saveDailyBtn" class="btn btn-primary">Save</button></div>
+    </div>
+  </div>
+
+  <div id="accessModal" class="modal hidden">
+    <div class="box small">
+      <div class="head"><span>Team Login & Access</span><button class="btn" data-close="accessModal">Close</button></div>
+      <div class="body"><div id="accessInfo" class="subcard"></div><div class="grid2"><input id="newUsername" placeholder="New username"><input id="newPassword" type="password" placeholder="New password"></div><button id="updateMyLogin" class="btn btn-primary">Update My Login</button></div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal hidden"><div class="box small"><div class="body" style="text-align:center"><b>Confirm Delete?</b><div id="confirmText" style="color:var(--muted)"></div></div><div class="foot" style="justify-content:center"><button class="btn" data-close="confirmModal">Cancel</button><button id="confirmDelete" class="btn btn-danger">Delete</button></div></div></div>
+  <div id="galleryModal" class="modal hidden"><div class="box"><div class="head"><span id="galleryTitle">Photos</span><button class="btn" data-close="galleryModal">Close</button></div><div id="galleryGrid" class="body gallery"></div></div></div>
+  <div id="zoomModal" class="modal hidden" style="background:#020617e9"><img id="zoomImage" style="max-width:95%;max-height:90vh;border-radius:10px"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m]);
+    const SIZE=['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL','Free Size'];
+    const BUYERS=['AP','ARBILL','ASATEX','BENCH MARK','BLULABS','C2V','CANNON','CLARK','E & J','EMRALD','FASTINAL','FOOD CARE','FUJI','GALETON','GGS','GIPIN','GSI','JIPIN','KEYSTONE','LIFEGUARD','MALLORY','MEDIPROTEC','NITRAS','RS','SAF-T-GARD','SAF-T-SUPPLIES','SAFETY ZONE','SCK','STG','WSI'];
+    const STORE='shiptrack-browser-v1';
+    let data={accounts:[{username:'admin',password:'gs1234',role:'admin'}],shipments:[],dailies:[],buyers:[...BUYERS]};
+    let currentUser=null,styles=[],transfers=[],shipPhotoDraft=[],dailyPhotoDraft=[],deleteAction=null,filterDailyDate='';
+
+    try{const saved=JSON.parse(localStorage.getItem(STORE));if(saved)data={...data,...saved}}catch{}
+    const save=()=>localStorage.setItem(STORE,JSON.stringify(data));
+    const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    const today=()=>new Date().toISOString().slice(0,10);
+    const toast=m=>{const el=$('toast');el.textContent=m;el.classList.remove('hidden');clearTimeout(el.timer);el.timer=setTimeout(()=>el.classList.add('hidden'),2200)};
+    const open=id=>$(id).classList.remove('hidden'),close=id=>$(id).classList.add('hidden');
+    document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));
+    $('zoomModal').onclick=()=>close('zoomModal');
+
+    if(localStorage.getItem('shiptrack-theme')==='dark')document.documentElement.dataset.theme='dark';
+    $('themeBtn').onclick=()=>{const dark=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=dark?'':'dark';localStorage.setItem('shiptrack-theme',dark?'':'dark')};
+
+    $('loginForm').onsubmit=e=>{e.preventDefault();const u=$('username').value.trim().toLowerCase(),p=$('password').value,a=data.accounts.find(x=>x.username.toLowerCase()===u&&x.password===p);if(!a){$('loginError').textContent='Invalid username or password';$('loginError').classList.remove('hidden');return}$('loginError').classList.add('hidden');login(a)};
+    function login(a){currentUser=a;$('login').classList.add('hidden');$('app').classList.remove('hidden');$('accessInfo').innerHTML=`Logged in: <b>${esc(a.username)}</b> (${esc(a.role)})`;renderAll()}
+    $('logoutBtn').onclick=()=>{currentUser=null;$('app').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''};
+    $('accessBtn').onclick=()=>open('accessModal');
+    $('updateMyLogin').onclick=()=>{const u=$('newUsername').value.trim(),p=$('newPassword').value;if(!u&&!p)return toast('Enter a username or password');if(u)currentUser.username=u;if(p)currentUser.password=p;save();$('accessInfo').innerHTML=`Logged in: <b>${esc(currentUser.username)}</b> (${esc(currentUser.role)})`;toast('Login updated');$('newUsername').value='';$('newPassword').value=''};
+
+    document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));const daily=b.dataset.tab==='daily';$('shipView').classList.toggle('hidden',daily);$('dailyView').classList.toggle('hidden',!daily);$('shipActions').classList.toggle('hidden',daily);$('dailyActions').classList.toggle('hidden',!daily)});
+
+    function renderAll(){renderFilters();renderShipments();renderDailies()}
+    function renderFilters(){const years=[...new Set(data.shipments.map(s=>String(s.date||'').slice(0,4)).filter(Boolean))].sort().reverse();$('yearFilter').innerHTML='<option value="">All Years</option>'+years.map(y=>`<option>${y}</option>`).join('');const buyers=[...new Set([...data.buyers,...data.shipments.map(s=>s.buyer).filter(Boolean)])].sort();$('buyerFilter').innerHTML='<option value="">All Buyers</option>'+buyers.map(b=>`<option>${esc(b)}</option>`).join('');$('buyerList').innerHTML=buyers.map(b=>`<option value="${esc(b)}">`).join('')}
+    function statusBadge(s){return s==='Shipped'?'green':s==='On Hold'?'red':s==='Inspected'?'blue':'amber'}
+    function renderShipments(){const q=$('shipSearch').value.toLowerCase(),year=$('yearFilter').value,buyer=$('buyerFilter').value,status=$('statusFilter').value,inspection=$('inspectionFilter').value;let list=data.shipments.filter(s=>(!year||String(s.date).startsWith(year))&&(!buyer||s.buyer===buyer)&&(!status||s.status===status)&&(!inspection||(s.inspection||'Pending')===inspection));if(q)list=list.filter(s=>[s.no,s.buyer,s.po,s.date,...(s.styles||[]).map(x=>x.name),...(s.styles||[]).flatMap(x=>(x.sizes||[]).map(z=>z.size))].join(' ').toLower()).filter(s=>[s.no,s.buyer,s.po,s.date,...(s.styles||[]).map(x=>x.name),...(s.styles||[]).flatMap(x=>(x.sizes||[]).map(z=>z.size))].join(' ').toLower().includes(q));list.sort((a,b)=>String(b.date).localeCompare(String(a.date)));$('kShipped').textContent=data.shipments.filter(s=>s.status==='Shipped').length;$('kTotal').textContent=data.shipments.length;$('kStyles').textContent=data.shipments.reduce((n,s)=>n+(s.styles||[]).length,0);$('kPending').textContent=data.shipments.filter(s=>(s.inspection||'Pending')==='Pending').length;$('shipBody').innerHTML=list.length?list.map(s=>{const styles=(s.styles||[]).map(x=>`<div><b>${esc(x.name)}</b> <span style="color:var(--muted)">(${(x.sizes||[]).map(z=>`${esc(z.size)}:${esc(z.qty||0)}`).join(', ')})</span></div>`).join('');const transfers=(s.transfers||[]).map(t=>`<div class="badge ${t.direction==='Out'?'orange':'cyan'}">${t.direction==='Out'?'Out →':'In ←'} ${esc(t.no)} ${t.qty?`(${esc(t.qty)})`:''}</div>`).join(' ')||'—';const insp=s.inspection||'Pending',inspClass=insp==='Pass'?'green':insp==='Fail'?'red':'amber';return `<tr><td style="font-family:monospace;font-weight:800;color:var(--primary)">${esc(s.no)}</td><td><b>${esc(s.buyer)}</b><div style="color:var(--muted);font-family:monospace">${esc(s.po)}</div></td><td>${styles}</td><td>${esc(s.date||'—')}</td><td><span class="badge ${statusBadge(s.status)}">${esc(s.status)}</span></td><td><button class="badge ${inspClass}" data-cycle-insp="${s.id}">${insp==='Pass'?'✓ Pass':insp==='Fail'?'✕ Fail':'● Pending'}</button></td><td><button class="btn" data-gallery="ship:${s.id}">Photos ${(s.photos||[]).length}</button></td><td>${transfers}</td><td class="no-print"><button class="btn" data-edit-ship="${s.id}">Edit</button> <button class="btn btn-danger" data-delete-ship="${s.id}">Delete</button></td></tr>`}).join(''):'<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted)">No shipments found</td></tr>'}
+    ['shipSearch','yearFilter','buyerFilter','statusFilter','inspectionFilter'].forEach(id=>$(id)[id==='shipSearch'?'oninput':'onchange']=renderShipments);
+
+    function openShipModal(s=null){$('shipId').value=s?.id||'';$('shipModalTitle').textContent=s?'Edit Shipment':'Add Shipment';$('shipNo').value=s?.no||'';$('buyer').value=s?.buyer||'';$('po').value=s?.po||'';$('inspectionDate').value=s?.date||today();$('shipStatus').value=s?.status||'Pending';$('inspectionResult').value=s?.inspection||'Pending';styles=JSON.parse(JSON.stringify(s?.styles||[{name:'',sizes:[{size:'L',qty:''}]}]));transfers=JSON.parse(JSON.stringify(s?.transfers||[]));shipPhotoDraft=[...(s?.photos||[])];renderStyleForm();renderTransferForm();renderPhotoDraft('shipPhotoPreview',shipPhotoDraft);open('shipModal')}
+    $('addShipBtn').onclick=()=>openShipModal();
+    function renderStyleForm(){ $('stylesBox').innerHTML=styles.map((st,i)=>`<div class="subcard"><div class="row"><input value="${esc(st.name)}" data-style-name="${i}" placeholder="Style name / code"><button class="btn btn-danger" data-remove-style="${i}">Remove</button></div><div class="size-row" style="margin:7px 0">${SIZE.map(sz=>`<button class="pill ${(st.sizes||[]).some(z=>z.size===sz)?'on':''}" data-size="${i}|${sz}">${sz}</button>`).join('')}</div><div class="grid3">${(st.sizes||[]).map((z,j)=>`<div class="row"><b>${esc(z.size)}</b><input type="number" min="0" value="${esc(z.qty||'')}" data-size-qty="${i}|${j}" placeholder="Qty"></div>`).join('')}</div></div>`).join('')}
+    $('addStyleBtn').onclick=()=>{styles.push({name:'',sizes:[{size:'L',qty:''}]});renderStyleForm()};
+    $('stylesBox').onclick=e=>{const r=e.target.closest('[data-remove-style]');if(r){styles.splice(+r.dataset.removeStyle,1);renderStyleForm()}const s=e.target.closest('[data-size]');if(s){const [i,sz]=s.dataset.size.split('|'),idx=styles[+i].sizes.findIndex(z=>z.size===sz);idx>=0?styles[+i].sizes.splice(idx,1):styles[+i].sizes.push({size:sz,qty:''});renderStyleForm()}};
+    $('stylesBox').oninput=e=>{const n=e.target.closest('[data-style-name]');if(n)styles[+n.dataset.styleName].name=n.value;const q=e.target.closest('[data-size-qty]');if(q){const [i,j]=q.dataset.sizeQty.split('|');styles[+i].sizes[+j].qty=q.value}};
+    function renderTransferForm(){ $('transfersBox').innerHTML=transfers.map((t,i)=>`<div class="subcard row"><select data-transfer-dir="${i}" style="max-width:120px"><option${t.direction==='Out'?' selected':''}>Out</option><option${t.direction==='In'?' selected':''}>In</option></select><input value="${esc(t.no||'')}" data-transfer-no="${i}" placeholder="Related shipment no" style="flex:1"><input type="number" value="${esc(t.qty||'')}" data-transfer-qty="${i}" placeholder="Qty" style="max-width:120px"><button class="btn btn-danger" data-remove-transfer="${i}">Remove</button></div>`).join('')||'<span style="color:var(--muted)">No transfer notices</span>'}
+    $('addTransferBtn').onclick=()=>{transfers.push({direction:'Out',no:'',qty:''});renderTransferForm()};
+    $('transfersBox').onclick=e=>{const r=e.target.closest('[data-remove-transfer]');if(r){transfers.splice(+r.dataset.removeTransfer,1);renderTransferForm()}};
+    $('transfersBox').oninput=e=>{const n=e.target.closest('[data-transfer-no]');if(n)transfers[+n.dataset.transferNo].no=n.value;const q=e.target.closest('[data-transfer-qty]');if(q)transfers[+q.dataset.transferQty].qty=q.value;const d=e.target.closest('[data-transfer-dir]');if(d)transfers[+d.dataset.transferDir].direction=d.value};
+
+    async function filesToDataUrls(files){const out=[];for(const f of files){out.push(await new Promise(r=>{const rd=new FileReader;rd.onload=()=>r(rd.result);rd.readAsDataURL(f)}))}return out}
+    function renderPhotoDraft(id,list){$(id).innerHTML=list.map((src,i)=>`<img src="${src}" class="thumb" data-zoom="${esc(src)}"><button class="btn btn-danger" data-remove-photo="${i}">×</button>`).join('')}
+    $('shipPhotos').onchange=async e=>{shipPhotoDraft.push(...await filesToDataUrls(e.target.files));renderPhotoDraft('shipPhotoPreview',shipPhotoDraft);e.target.value=''};
+    $('shipPhotoPreview').onclick=e=>{const z=e.target.closest('[data-zoom]');if(z){$('zoomImage').src=z.dataset.zoom;open('zoomModal')}const r=e.target.closest('[data-remove-photo]');if(r){shipPhotoDraft.splice(+r.dataset.removePhoto,1);renderPhotoDraft('shipPhotoPreview',shipPhotoDraft)}};
+    $('saveShipBtn').onclick=()=>{const no=$('shipNo').value.trim(),buyer=$('buyer').value.trim(),po=$('po').value.trim(),date=$('inspectionDate').value;if(!no||!buyer||!po||!date)return toast('Fill required fields');const id=$('shipId').value||uid(),ship={id,no:normalizeShipmentNo(no),buyer,po,date,status:$('shipStatus').value,inspection:$('inspectionResult').value,styles:JSON.parse(JSON.stringify(styles)),transfers:JSON.parse(JSON.stringify(transfers)),photos:[...shipPhotoDraft]};const i=data.shipments.findIndex(s=>s.id===id);if(i>=0)data.shipments[i]=ship;else data.shipments.push(ship);if(!data.buyers.includes(buyer)){data.buyers.push(buyer)}save();renderAll();close('shipModal');toast('Shipment saved')};
+    function normalizeShipmentNo(v){
+      const digits=v.replace(/[^0-9]/g,'');
+      return digits?`GS-${digits.padStart(5,'0')}`:v.trim();
+    }
+
+    function renderDailies(){const q=$('dailySearch').value.toLowerCase();let list=data.dailies.filter(d=>(!filterDailyDate||d.date===filterDailyDate)&&(!q||[d.date,d.line,d.style,d.notes].join(' ').toLower().includes(q))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));$('dailyBody').innerHTML=list.length?list.map(d=>`<tr><td>${esc(d.date)}</td><td><b>${esc(d.line||'—')}</b></td><td>${esc(d.style||'—')}</td><td>${esc(d.notes||'—')}</td><td><button class="btn" data-gallery="daily:${d.id}">Photos ${(d.photos||[]).length}</button></td><td class="no-print"><button class="btn" data-edit-daily="${d.id}">Edit</button> <button class="btn btn-danger" data-delete-daily="${d.id}">Delete</button></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted)">No daily entries found</td></tr>'}
+    $('dailySearch').oninput=renderDailies;
+    $('todayBtn').onclick=()=>{filterDailyDate=today();$('dailyDate').value=filterDailyDate;renderDailies()};
+    $('allDatesBtn').onclick=()=>{filterDailyDate='';$('dailyDate').value='';renderDailies()};
+    $('dailyDate').onchange=e=>{filterDailyDate=e.target.value;renderDailies()};
+    function openDailyModal(d=null){$('dailyId').value=d?.id||'';$('dailyModalTitle').textContent=d?'Edit Daily Input':'Add Daily Input';$('dailyEntryDate').value=d?.date||today();$('dailyLine').value=d?.line||'';$('dailyStyle').value=d?.style||'';$('dailyNotes').value=d?.notes||'';dailyPhotoDraft=[...(d?.photos||[])];renderPhotoDraft('dailyPhotoPreview',dailyPhotoDraft);open('dailyModal')}
+    $('addDailyBtn').onclick=()=>openDailyModal();
+    $('dailyPhotos').onchange=async e=>{dailyPhotoDraft.push(...await filesToDataUrls(e.target.files));renderPhotoDraft('dailyPhotoPreview',dailyPhotoDraft);e.target.value=''};
+    $('dailyPhotoPreview').onclick=e=>{const z=e.target.closest('[data-zoom]');if(z){$('zoomImage').src=z.dataset.zoom;open('zoomModal')}const r=e.target.closest('[data-remove-photo]');if(r){dailyPhotoDraft.splice(+r.dataset.removePhoto,1);renderPhotoDraft('dailyPhotoPreview',dailyPhotoDraft)}};
+    $('saveDailyBtn').onclick=()=>{const date=$('dailyEntryDate').value;if(!date)return toast('Select a date');const id=$('dailyId').value||uid(),d={id,date,line:$('dailyLine').value.trim(),style:$('dailyStyle').value.trim(),notes:$('dailyNotes').value.trim(),photos:[...dailyPhotoDraft]},i=data.dailies.findIndex(x=>x.id===id);i>=0?data.dailies[i]=d:data.dailies.push(d);save();renderDailies();close('dailyModal');toast('Daily input saved')};
+
+    document.addEventListener('click',e=>{
+      const cs=e.target.closest('[data-cycle-insp]');if(cs){const s=data.shipments.find(x=>x.id===cs.dataset.cycleInsp),a=['Pending','Pass','Fail'];s.inspection=a[(a.indexOf(s.inspection||'Pending')+1)%a.length];save();renderShipments();return}
+      const es=e.target.closest('[data-edit-ship]');if(es){openShipModal(data.shipments.find(x=>x.id===es.dataset.editShip));return}
+      const ds=e.target.closest('[data-delete-ship]');if(ds){const s=data.shipments.find(x=>x.id===ds.dataset.deleteShip);askDelete(`Delete ${s.no}?`,()=>{data.shipments=data.shipments.filter(x=>x.id!==s.id);save();renderAll();toast('Shipment deleted')});return}
+      const ed=e.target.closest('[data-edit-daily]');if(ed){openDailyModal(data.dailies.find(x=>x.id===ed.dataset.editDaily));return}
+      const dd=e.target.closest('[data-delete-daily]');if(dd){const d=data.dailies.find(x=>x.id===dd.dataset.deleteDaily);askDelete('Delete this daily entry?',()=>{data.dailies=data.dailies.filter(x=>x.id!==d.id);save();renderDailies();toast('Entry deleted')});return}
+      const g=e.target.closest('[data-gallery]');if(g){const [type,id]=g.dataset.gallery.split(':'),record=type==='ship'?data.shipments.find(x=>x.id===id):data.dailies.find(x=>x.id===id);$('galleryTitle').textContent=type==='ship'?`${record.no} Photos`:'Daily Input Photos';$('galleryGrid').innerHTML=(record.photos||[]).map(src=>`<img src="${src}" data-zoom="${esc(src)}">`).join('')||'<div style="color:var(--muted)">No photos</div>';open('galleryModal');return}
+      const z=e.target.closest('[data-zoom]');
+      if(z){$('zoomImage').src=z.dataset.zoom;open('zoomModal')}
+    });
+
+    function askDelete(text,action){
+      $('confirmText').textContent=text;
+      deleteAction=action;
+      open('confirmModal');
+    }
+    $('confirmDelete').onclick=()=>{if(deleteAction)deleteAction();deleteAction=null;close('confirmModal')};
+
+    $('backupBtn').onclick=()=>{
+      const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download=`shiptrack-backup-${today()}.json`;a.click();URL.revokeObjectURL(url);toast('Backup downloaded');
+    };
+    $('importBtn').onclick=()=>$('importFile').click();
+    $('importFile').onchange=e=>{
+      const file=e.target.files[0];if(!file)return;
+      const reader=new FileReader();
+      reader.onload=()=>{
+        try{const restored=JSON.parse(reader.result);if(!restored.shipments||!restored.dailies)throw 0;data={...data,...restored};save();renderAll();toast('Backup restored')}catch{toast('Invalid backup file')}
+      };
+      reader.readAsText(file);e.target.value='';
+    };
+    $('csvBtn').onclick=()=>{
+      const rows=[['Shipment No','Buyer','PO','Inspection Date','Status','Inspection','Styles','Sizes','Transfers']];
+      data.shipments.forEach(s=>rows.push([s.no,s.buyer,s.po,s.date,s.status,s.inspection||'Pending',(s.styles||[]).map(x=>x.name).join(' | '),(s.styles||[]).flatMap(x=>(x.sizes||[]).map(z=>`${z.size}:${z.qty||0}`)).join(' | '),(s.transfers||[]).map(t=>`${t.direction}:${t.no}:${t.qty||''}`).join(' | ')]));
+      const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+      const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');
+      a.href=url;a.download=`shiptrack-${today()}.csv`;a.click();URL.revokeObjectURL(url);
+    };
+    $('printBtn').onclick=()=>window.print();
+  </script>
+</body>
+</html>
